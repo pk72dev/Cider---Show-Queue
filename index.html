@@ -1,24 +1,70 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8">
-<title>Cider Queue</title>
-<style>
-body { background-color: #000000; color: #ffffff; font-family: Arial, sans-serif; padding: 20px; margin: 0; }
-h1 { text-align: center; color: #00ff00; }
-ol { font-size: 1.1em; line-height: 1.8; }
-li { margin-bottom: 8px; }
-</style></head><body>
-<h1>Current Queue (10 of 63 songs)</h1>
-<ol>
-<li>In Death We've Just Begun (from "Marathon" Soundtrack) — <span style="color:#aaaaaa">Ryan Lott, Poppy & Son Lux</span></li>
-<li>Still Alive — <span style="color:#aaaaaa">Aperture Science Psychoacoustic Laboratories</span></li>
-<li>Disassociate — <span style="color:#aaaaaa">Jutes</span></li>
-<li>Death Hex — <span style="color:#aaaaaa">The Velveteers</span></li>
-<li>SIREN — <span style="color:#aaaaaa">Castle Rat</span></li>
-<li>Hey Ya — <span style="color:#aaaaaa">Sleep Token</span></li>
-<li>RUN — <span style="color:#aaaaaa">Outloved & Thousand Below</span></li>
-<li>Eye for an Eye — <span style="color:#aaaaaa">The Casualties</span></li>
-<li>Knot (remix) [feat. Showing Teeth] — <span style="color:#aaaaaa">Shyeye</span></li>
-<li>Like A Cardinal — <span style="color:#aaaaaa">Hawthorne Heights</span></li>
-</ol>
-<p style="text-align:center; font-size:0.9em; color:#666;">Updated at 17:37:51</p>
-</body></html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Queue</title>
+    <style>
+        body {
+            background: transparent;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            display: none; /* Starts hidden */
+        }
+        h1 {
+            color: #00ff00;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+        ol {
+            list-style: none;
+            padding: 0;
+            font-size: 20px;
+            line-height: 1.6;
+            text-align: left;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        li {
+            margin: 8px 0;
+            padding: 4px 0;
+            border-bottom: 1px solid #333;
+        }
+        .visible { display: block; }
+    </style>
+</head>
+<body>
+    <h1>Current Queue</h1>
+    <ol id="queueList"></ol>
+    <p style="color:#666; margin-top: 20px; font-size: 14px;">Triggered by !queue • <span id="time"></span></p>
+
+    <script>
+        // Auto-hide after 6 seconds
+        function hideOverlay() {
+            setTimeout(() => {
+                document.body.style.display = 'none';
+            }, 6000);
+        }
+
+        // Fetch latest queue from Vercel (or just display static if you want)
+        async function loadQueue() {
+            try {
+                const res = await fetch('https://cider-show-queue.vercel.app/data.json'); // optional future endpoint
+                // For now we just show the content and hide later
+                document.body.classList.add('visible');
+                document.getElementById('time').textContent = new Date().toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'});
+                hideOverlay();
+            } catch(e) {
+                document.body.classList.add('visible');
+                hideOverlay();
+            }
+        }
+
+        // Run when the page loads (triggered by !queue)
+        window.onload = loadQueue;
+    </script>
+</body>
+</html>
+
